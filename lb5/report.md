@@ -10,7 +10,7 @@
 
 ## 1. Component Integration Testing
 
-Test Object — `CartService` та `calculateDiscount()` із `shop-utils.js`.
+Test Object `CartService` та `calculateDiscount()` із `shop-utils.js`.
 
 | Сценарій | Тестові дані | Expected Result | Actual Result | Result |
 |---|---|---|---|---|
@@ -21,9 +21,9 @@ Test Object — `CartService` та `calculateDiscount()` із `shop-utils.js`.
 
 ## 2. System Integration Testing
 
-Test Object — `ExternalEchoGateway` та Postman Echo.
+Test Object `ExternalEchoGateway` та Postman Echo.
 
-Test Data — `orderId = ORD-001`, `total = 270`. Gateway відправляє GET `/get` з цими параметрами.
+Test Data `orderId = ORD-001`, `total = 270`. Gateway відправляє GET `/get` з цими параметрами.
 
 ### Expected Result
 
@@ -36,7 +36,7 @@ Test Data — `orderId = ORD-001`, `total = 270`. Gateway відправляє G
 
 ### Actual Result
 
-Postman Echo повернув передані параметри. Vitest підтвердив, що `ExternalEchoGateway` повернув об’єкт `{ orderId: "ORD-001", total: 270 }`. Результат системного тесту — Pass.
+Postman Echo повернув передані параметри. Vitest підтвердив, що `ExternalEchoGateway` повернув об’єкт `{ orderId: "ORD-001", total: 270 }`. Результат системного тесту Pass.
 
 ## Результати тестування
 
@@ -47,21 +47,8 @@ Postman Echo повернув передані параметри. Vitest під
 | System Integration | 1 | 1 | 0 |
 | Усього | 25 | 25 | 0 |
 
-Середовище — Windows, Node.js v26.13.1, npm 11.20.0. Після встановлення залежностей командою `npm.cmd ci` повний набір тестів запущено командою `npx.cmd --no-install vitest run` у `lb5/`.
+Середовище Windows, Node.js v26.13.1, npm 11.20.0. Після встановлення залежностей командою `npm.cmd ci` повний набір тестів запущено командою `npx.cmd --no-install vitest run` у `lb5/`.
 
 ## Висновок
 
 Unit Tests перевіряють окремі функції. Component Integration Tests перевіряють розрахунок і передавання помилки між компонентами. System Integration Test також залежить від доступу до зовнішнього сервісу.
-
-## Контрольні питання
-
-1. Integration Testing перевіряє взаємодію компонентів або систем.
-2. Об’єктом є взаємодія між компонентами однієї системи.
-3. Component Test перевіряє один компонент. Component Integration Test перевіряє, як кілька компонентів працюють разом.
-4. Окремі компоненти можуть працювати правильно, але під час взаємодії передавати неправильні дані або втрачати помилки.
-5. Потрібно перевірити реальний виклик функції та її результат або помилку.
-6. Тест проходить, якщо система повертає передбачену помилку.
-7. System Integration Testing перевіряє обмін даними між різними системами.
-8. System Integration Testing охоплює взаємодію із зовнішньою системою. Component Integration Testing перевіряє взаємодію всередині однієї системи.
-9. Timeout обмежує час очікування завершення тесту.
-10. На результат впливають мережа, DNS, затримки та доступність зовнішнього сервісу.
